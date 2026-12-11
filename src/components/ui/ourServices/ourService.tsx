@@ -72,7 +72,7 @@ export function OurService() {
         w={{ base: '100%', sm: '100%' }}
       >
         <div className={styles.titleSection}>
-          <Text size="2.5rem" fw={800} className={styles.title}>
+          <Text component="h2" size="2.5rem" fw={800} className={styles.title}>
             Layanan Kami
           </Text>
         </div>
@@ -92,6 +92,7 @@ export function OurService() {
                   </div>
 
                   <Text
+                    component="h3"
                     fw={700}
                     size="lg"
                     ta="center"

@@ -29,7 +29,7 @@ export function GetInTouch() {
         {/* LEFT SIDE */}
         <div className={classes.contacts}>
           <div className={classes.contactsContent}>
-            <Text size="xl" fw={700} c="#fff">
+            <Text component="h2" size="xl" fw={700} c="#fff">
               Hubungi Kami
             </Text>
             <ContactIconsList />
@@ -44,7 +44,7 @@ export function GetInTouch() {
           method="POST"
         >
           <div className={classes.formHeader}>
-            <Text fz="lg" fw={700} className={classes.title}>
+            <Text component="h3" fz="lg" fw={700} className={classes.title}>
               Konsultasi Sekarang
             </Text>
             <Text size="sm" c="dimmed" className={classes.subtitle}>

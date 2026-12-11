@@ -2,7 +2,7 @@
 
 import { Footer } from '@/components/layouts/footer/footer'
 import { Navbar } from '@/components/layouts/navbar/navbar'
-import { Container, Stack } from '@mantine/core'
+import { Box, Container, Stack } from '@mantine/core'
 
 export default function RootLayout({
   children,
@@ -13,7 +13,7 @@ export default function RootLayout({
     <Container fluid px="md">
       <Stack>
         <Navbar />
-        {children}
+        <Box pt={{ base: 96, sm: 112 }}>{children}</Box>
       </Stack>
       <Footer />
     </Container>
