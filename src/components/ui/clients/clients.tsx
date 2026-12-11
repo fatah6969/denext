@@ -105,6 +105,7 @@ export function Clients() {
           </Badge>
 
           <Text
+            component="h2"
             ta="center"
             size="3rem"
             fw={800}

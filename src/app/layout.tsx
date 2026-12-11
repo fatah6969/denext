@@ -70,7 +70,7 @@ export const metadata: Metadata = {
     description:
       "Service komputer, Linux server, Mikrotik, maintenance kantor, CCTV, jaringan, dan solusi IT profesional untuk perusahaan.",
 
-    url: "https://denext.biz.id",
+    url: "https://www.denext.biz.id",
 
     siteName: "DENEXT",
 

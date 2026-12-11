@@ -40,7 +40,7 @@ export function AboutUs() {
           className={styles.fadeInRight}
         >
           <Box>
-            <Text size="2.2rem" c="#4F8025" fw={800} mb={4}>
+            <Text component="h2" size="2.2rem" c="#4F8025" fw={800} mb={4}>
               Tentang Kami
             </Text>
 
@@ -83,7 +83,7 @@ export function AboutUs() {
             <Box className={styles.iconContainer}>
               <IconTarget size={24} color="white" />
             </Box>
-            <Text size="1.6rem" c="#4F8025" fw={800}>
+            <Text component="h3" size="1.6rem" c="#4F8025" fw={800}>
               Misi Kami
             </Text>
           </Group>
@@ -100,7 +100,7 @@ export function AboutUs() {
             <Box className={styles.iconContainer}>
               <IconUsers size={24} color="white" />
             </Box>
-            <Text size="1.6rem" c="#4F8025" fw={800}>
+            <Text component="h3" size="1.6rem" c="#4F8025" fw={800}>
               Siapa Kami
             </Text>
           </Group>

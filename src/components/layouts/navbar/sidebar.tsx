@@ -1,21 +1,21 @@
 'use client';
 
+import Link from 'next/link'
 import { Box, Menu, Burger, Group, Divider, Button } from '@mantine/core'
 import { useState } from 'react'
-import { Link } from 'react-scroll'
 import styles from './navbar.module.css'
 
-export function MobileMenu() {
+export type NavItem = {
+  label: string
+  href: string
+  section?: string
+  icon?: string
+}
+
+export function MobileMenu({ items }: { items: NavItem[] }) {
   const [opened, setOpened] = useState(false)
 
   const closeMenu = () => setOpened(false)
-
-  const menuItems = [
-    { to: 'home', label: 'Beranda', icon: '🏠' },
-    { to: 'about-us', label: 'Tentang Kami', icon: '👥' },
-    { to: 'our-service', label: 'Layanan', icon: '⚙️' },
-    { to: 'client', label: 'Klien', icon: '🤝' },
-  ]
 
   return (
     <Group>
@@ -61,27 +61,20 @@ export function MobileMenu() {
             </div>
 
             {/* MENU */}
-            {menuItems.map((item, index) => (
+            {items.map((item, index) => (
               <Menu.Item
-                key={item.to}
+                key={item.href}
+                component={Link}
+                href={item.href}
                 onClick={closeMenu}
                 className={styles.mobileMenuItem}
                 style={{
                   animationDelay: `${index * 80}ms`,
                 }}
               >
-                <Link
-                  to={item.to}
-                  smooth
-                  duration={500}
-                  offset={-70}
-                  className={styles.link}
-                  onClick={closeMenu}
-                >
-                  <span className={styles.menuIcon}>{item.icon}</span>
-                  <span className={styles.menuText}>{item.label}</span>
-                  <span className={styles.menuArrow}>→</span>
-                </Link>
+                <span className={styles.menuIcon}>{item.icon}</span>
+                <span className={styles.menuText}>{item.label}</span>
+                <span className={styles.menuArrow}>→</span>
               </Menu.Item>
             ))}
 

@@ -69,7 +69,7 @@ const faqData = {
 
 export default function ServiceKomputerJakartaPage() {
   return (
-    <Container size="lg" py={80}>
+    <Container size="lg" py={{ base: 24, sm: 48 }}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }}

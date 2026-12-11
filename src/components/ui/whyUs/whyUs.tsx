@@ -13,7 +13,7 @@ export function WhyUs() {
   return (
     <Stack pt={72} px={isMobile ? 'md' : 0}>
       <Flex justify="center" direction="column" align="center" gap={12}>
-        <Text size="2rem" c="#4F8025" fw={800}>
+        <Text component="h2" size="2rem" c="#4F8025" fw={800}>
           Mengapa DENEXT?
         </Text>
         <Text size="sm" fw={600} w={{ base: '100%', sm: 600 }} ta="center">
@@ -106,7 +106,7 @@ function CardItem({ title, desc, img, isMobile }: any) {
           right: isMobile ? 100 : 140, // ✅ FIX mobile
         }}
       >
-        <Text size="lg" fw={600}>
+        <Text component="h3" size="lg" fw={600}>
           {title}
         </Text>
         <Text size="sm" c="dimmed">
