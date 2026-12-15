@@ -2,30 +2,30 @@
 
 import { Footer } from '@/components/layouts/footer/footer'
 import { Navbar } from '@/components/layouts/navbar/navbar'
+import { RightActionRail } from '@/components/layouts/rightRail/RightActionRail'
 import { WhatsappFloating } from '@/components/layouts/whatsapp/whatsapp'
 import { AboutUs } from '@/components/ui/aboutUs/aboutUs'
 import { Clients } from '@/components/ui/clients/clients'
 import { GetInTouch } from '@/components/ui/contactUs/ContactUs'
 import { Home } from '@/components/ui/home/home'
 import { OurService } from '@/components/ui/ourServices/ourService'
-import { WhyUs } from '@/components/ui/whyUs/whyUs'
-import { Container, Stack } from '@mantine/core'
+import { Box } from '@mantine/core'
 
 const Page = () => {
   return (
-    <Container fluid px={{ base: 0, sm: 84 }}>
+    <Box>
       <Navbar />
-      <Stack pt={70}>
+      <RightActionRail />
+      <main>
         <Home />
-        <AboutUs />
-        <WhyUs />
         <OurService />
+        <AboutUs />
         <Clients />
         <GetInTouch />
-      </Stack>
+      </main>
       <Footer />
       <WhatsappFloating />
-    </Container>
+    </Box>
   )
 }
 

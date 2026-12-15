@@ -1,6 +1,5 @@
-import Link from 'next/link'
-import { Button, Container, Stack, Text, Title } from '@mantine/core'
-import { IconArrowLeft, IconHeadset } from '@tabler/icons-react'
+import { Badge, Box, Button, Group, Paper, SimpleGrid, Stack, Text, Title } from '@mantine/core'
+import { IconArrowLeft, IconCheck, IconHeadset } from '@tabler/icons-react'
 
 export type ServiceFaq = {
   question: string
@@ -40,114 +39,202 @@ export function ServicePage({
   }
 
   return (
-    <Container size="lg" py={{ base: 8, sm: 16 }} pb={{ base: 48, sm: 64 }}>
+    <Box maw={1040} mx="auto" py={{ base: 8, sm: 20 }} pb={{ base: 48, sm: 72 }}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
       <Stack gap={40}>
-        <Stack gap={16}>
-          <Text
-            component="h1"
-            fw={800}
-            lh={1.15}
-            style={{ fontSize: 'clamp(2rem, 5vw, 2.75rem)' }}
-          >
-            {title}
-          </Text>
-          <Text size="lg" lh={1.8} c="dimmed">
-            {description}
-          </Text>
-          <Text lh={1.9}>{intro}</Text>
-        </Stack>
+        {/* Hero Header */}
+        <Paper
+          radius="xl"
+          p={{ base: 'lg', sm: 36 }}
+          style={{
+            background: 'linear-gradient(135deg, #ffffff 0%, #f4faf2 100%)',
+            border: '1px solid rgba(46, 125, 50, 0.14)',
+          }}
+        >
+          <Stack gap="md">
+            <Badge size="md" variant="light" color="green" radius="xl" w="fit-content">
+              Layanan DENEXT
+            </Badge>
+            <Text
+              component="h1"
+              fw={800}
+              lh={1.15}
+              c="#111827"
+              m={0}
+              style={{ fontSize: 'clamp(1.85rem, 4.5vw, 2.75rem)' }}
+            >
+              {title}
+            </Text>
+            <Text size="lg" lh={1.75} c="#374151">
+              {description}
+            </Text>
+            <Text lh={1.8} c="#4b5563">
+              {intro}
+            </Text>
+          </Stack>
+        </Paper>
 
-        <Stack gap={16}>
-          <Title order={2} size="1.75rem" fw={800} c="#166534">
+        {/* Services List */}
+        <Stack gap="md">
+          <Title order={2} size="1.65rem" fw={800} c="#1b5e20">
             Layanan Kami
           </Title>
-          <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 12 }}>
+          <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
             {services.map((service) => (
-              <li key={service.title}>
-                <Text fw={700}>{service.title}</Text>
-                <Text c="dimmed">{service.description}</Text>
-              </li>
+              <Paper
+                key={service.title}
+                radius="lg"
+                p="lg"
+                style={{
+                  background: '#ffffff',
+                  border: '1px solid rgba(31, 41, 55, 0.08)',
+                }}
+              >
+                <Text fw={700} c="#111827" mb={6}>
+                  {service.title}
+                </Text>
+                <Text size="sm" c="#4b5563" lh={1.65}>
+                  {service.description}
+                </Text>
+              </Paper>
             ))}
-          </ul>
+          </SimpleGrid>
         </Stack>
 
-        <Stack gap={16}>
-          <Title order={2} size="1.75rem" fw={800} c="#166534">
+        {/* Why Us */}
+        <Stack gap="md">
+          <Title order={2} size="1.65rem" fw={800} c="#1b5e20">
             Kenapa Memilih DENEXT
           </Title>
-          <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 10 }}>
-            {whyUs.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
+          <Paper
+            radius="lg"
+            p="lg"
+            style={{
+              background: '#ffffff',
+              border: '1px solid rgba(31, 41, 55, 0.08)',
+            }}
+          >
+            <Stack gap="sm">
+              {whyUs.map((item) => (
+                <Group key={item} gap="sm" wrap="nowrap" align="flex-start">
+                  <Box
+                    mt={2}
+                    style={{
+                      width: 22,
+                      height: 22,
+                      borderRadius: '50%',
+                      background: 'rgba(46, 125, 50, 0.12)',
+                      color: '#1b5e20',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
+                    }}
+                  >
+                    <IconCheck size={14} stroke={2.5} />
+                  </Box>
+                  <Text c="#374151" lh={1.6}>
+                    {item}
+                  </Text>
+                </Group>
+              ))}
+            </Stack>
+          </Paper>
         </Stack>
 
-        <Stack gap={16}>
-          <Title order={2} size="1.75rem" fw={800} c="#166534">
+        {/* Areas */}
+        <Stack gap="md">
+          <Title order={2} size="1.65rem" fw={800} c="#1b5e20">
             Area Layanan
           </Title>
-          <Text lh={1.9}>
+          <Group gap="xs">
+            {areas.map((area) => (
+              <Badge key={area} size="lg" variant="light" color="green" radius="xl">
+                {area}
+              </Badge>
+            ))}
+          </Group>
+          <Text lh={1.8} c="#4b5563">
             Kami melayani {areas.join(', ')} dan sekitarnya, baik onsite maupun
             remote. Untuk kebutuhan di luar area tersebut, silakan konsultasikan
             kebutuhan Anda.
           </Text>
         </Stack>
 
-        <Stack gap={16}>
-          <Title order={2} size="1.75rem" fw={800} c="#166534">
-            Konsultasi Gratis
-          </Title>
-          <Text lh={1.9}>
-            Ceritakan kebutuhan Anda dan tim DENEXT akan membantu menyusun
-            solusi yang sesuai dengan skala dan anggaran bisnis.
-          </Text>
-          <Button
-            component="a"
-            href="/contact"
-            size="lg"
-            radius="xl"
-            color="green.8"
-            leftSection={<IconHeadset size={20} />}
-          >
-            Konsultasi Gratis
-          </Button>
-          <Link
-            href="/services"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
-          >
-            <IconArrowLeft size={16} />
-            Lihat semua layanan
-          </Link>
-        </Stack>
+        {/* CTA */}
+        <Paper
+          radius="xl"
+          p={{ base: 'lg', sm: 32 }}
+          style={{
+            background: 'linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%)',
+            color: '#ffffff',
+          }}
+        >
+          <Stack gap="md" align="flex-start">
+            <Title order={2} size="1.65rem" fw={800} c="#ffffff">
+              Konsultasi Gratis
+            </Title>
+            <Text lh={1.75} c="rgba(255, 255, 255, 0.9)" maw={640}>
+              Ceritakan kebutuhan Anda dan tim DENEXT akan membantu menyusun
+              solusi yang sesuai dengan skala dan anggaran bisnis.
+            </Text>
+            <Group gap="md" wrap="wrap">
+              <Button
+                component="a"
+                href="/contact"
+                size="md"
+                radius="xl"
+                color="white"
+                variant="white"
+                c="#1b5e20"
+                leftSection={<IconHeadset size={18} />}
+              >
+                Konsultasi Gratis
+              </Button>
+              <Button
+                component="a"
+                href="/services"
+                size="md"
+                radius="xl"
+                variant="outline"
+                color="white"
+                leftSection={<IconArrowLeft size={16} />}
+              >
+                Lihat semua layanan
+              </Button>
+            </Group>
+          </Stack>
+        </Paper>
 
-        <Stack gap={16}>
-          <Title order={2} size="1.75rem" fw={800} c="#166534">
+        {/* FAQ */}
+        <Stack gap="md">
+          <Title order={2} size="1.65rem" fw={800} c="#1b5e20">
             FAQ
           </Title>
           {faqs.map((faq) => (
             <details
               key={faq.question}
               style={{
-                border: '1px solid #e5e7eb',
-                borderRadius: 12,
+                background: '#ffffff',
+                border: '1px solid rgba(31, 41, 55, 0.1)',
+                borderRadius: 14,
                 padding: '16px 20px',
               }}
             >
-              <summary style={{ cursor: 'pointer', fontWeight: 700 }}>
+              <summary style={{ cursor: 'pointer', fontWeight: 700, color: '#111827' }}>
                 {faq.question}
               </summary>
-              <Text c="dimmed" mt="xs">
+              <Text c="#4b5563" mt="xs" lh={1.7}>
                 {faq.answer}
               </Text>
             </details>
           ))}
         </Stack>
       </Stack>
-    </Container>
+    </Box>
   )
 }

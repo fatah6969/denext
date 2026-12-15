@@ -1,116 +1,128 @@
 'use client'
-import { Box, Flex, Text, Paper, Group } from '@mantine/core'
-import Image from 'next/image'
-import gifAbout from '../../../assets/gif_about.gif'
+
+import Link from 'next/link'
+import Image, { StaticImageData } from 'next/image'
+import { IconChevronRight } from '@tabler/icons-react'
 import aboutus from '../../../assets/aboutus.png'
-import { useMediaQuery } from '@mantine/hooks'
-import { IconTarget, IconUsers } from '@tabler/icons-react'
+import cross from '../../../assets/Cross_Platform.png'
+import expert from '../../../assets/Expert_Team.png'
+import fast from '../../../assets/Fast,_Efficient.png'
+import flexible from '../../../assets/Flexible_Support.png'
+import transparent from '../../../assets/Transparent_Flexible.png'
+import heroVisual from '../../../assets/hero_background.png'
 import styles from './aboutUs.module.css'
 
+type EditorialItem = {
+  meta: string
+  title: string
+  desc: string
+  img: StaticImageData
+}
+
+const HIGHLIGHTS: EditorialItem[] = [
+  {
+    meta: 'Keunggulan · 01',
+    title: 'Tim Profesional & Berpengalaman',
+    desc: 'Didukung tim IT berpengalaman untuk kebutuhan operasional UMKM hingga perusahaan.',
+    img: expert,
+  },
+  {
+    meta: 'Keunggulan · 02',
+    title: 'Solusi Cepat & Efisien',
+    desc: 'Penanganan cepat, tepat sasaran, dan disesuaikan dengan kebutuhan bisnis Anda.',
+    img: fast,
+  },
+  {
+    meta: 'Keunggulan · 03',
+    title: 'Support Fleksibel',
+    desc: 'Layanan dukungan teknis tersedia secara remote maupun on-site di area Jabodetabek.',
+    img: flexible,
+  },
+  {
+    meta: 'Keunggulan · 04',
+    title: 'Harga Transparan & Fleksibel',
+    desc: 'Skema biaya jelas dan dapat disesuaikan dengan skala serta anggaran perusahaan.',
+    img: transparent,
+  },
+  {
+    meta: 'Keunggulan · 05',
+    title: 'Dukungan Multi Platform',
+    desc: 'Mendukung ekosistem Windows, Linux, dan macOS untuk fleksibilitas operasional.',
+    img: cross,
+  },
+  {
+    meta: 'Misi Kami · DENEXT',
+    title: 'Inovatif, Terpercaya & Berkelanjutan',
+    desc: 'Teknologi sebagai strategi meningkatkan efisiensi dan mempersiapkan masa depan bisnis.',
+    img: heroVisual,
+  },
+]
+
 export function AboutUs() {
-  const isMobile = useMediaQuery('(max-width: 768px)')
-
   return (
-    <Box id="about-us" pt={46} px={isMobile ? 'md' : 0}>
-      {/* Main Section */}
-      <Flex
-        justify={{ base: 'space-between' }}
-        direction={{ base: 'column-reverse', sm: 'row' }}
-        gap={'xl'}
-        mb={60}
-      >
-        {/* Image Section */}
-        <Flex justify="center" p={0} style={{ flex: 1 }}>
-          <Box visibleFrom="sm" className={styles.imageContainer}>
-            <Image src={aboutus} alt="About us" height={472} width={740} />
-          </Box>
-          {isMobile && (
-            <Box pt={12} className={styles.fadeInUp}>
-              <Image src={gifAbout} alt="About GIF" height={200} width={200} />
-            </Box>
-          )}
-        </Flex>
+    <section id="about-us" className={styles.section}>
+      <div className="bcaContainer">
+        {/* BCA "News & Features" Style Header */}
+        <div className={styles.headerRow}>
+          <div className={styles.headingGroup}>
+            <h2 className={styles.sectionTitle}>Tentang &amp; Keunggulan DENEXT</h2>
+          </div>
 
-        {/* Content Section */}
-        <Flex
-          direction={'column'}
-          justify={'center'}
-          gap={24}
-          w={{ base: '100%', sm: '50%' }}
-          className={styles.fadeInRight}
-        >
-          <Box>
-            <Text component="h2" size="2.2rem" c="#4F8025" fw={800} mb={4}>
-              Tentang Kami
-            </Text>
+          <Link href="/about" className={styles.viewAllLink}>
+            <span>Profil lengkap DENEXT</span>
+            <IconChevronRight size={16} />
+          </Link>
+        </div>
 
-            <Text size="lg" fw={300} ta={'justify'} pt={20} lh={1.6} c="#333">
-              Di{' '}
-              <Text
-                span
-                c="#4F8025"
-                fw={700}
-                inherit
-                className={styles.brandText}
-              >
-                DENEXT
-              </Text>
-              , kami bukan sekadar penyedia layanan IT — kami adalah partner
-              teknologi yang membantu pertumbuhan bisnis Anda.
-              <br />
-              <br />
-              Kami menghadirkan solusi yang cerdas, handal, dan efisien biaya
-              untuk mendukung kebutuhan UMKM hingga perusahaan.
-              <br />
-              <br />
-              Kami percaya teknologi bukan hanya alat, tetapi strategi untuk
-              meningkatkan efisiensi, mempercepat pertumbuhan, dan mempersiapkan
-              bisnis Anda menghadapi masa depan.
-            </Text>
-          </Box>
-        </Flex>
-      </Flex>
+        {/* Asymmetric 1fr : 2fr Editorial Bento Grid (exact BCA News & Features structure) */}
+        <div className={styles.bentoGrid}>
+          {/* Left Tall Featured Card */}
+          <article className={styles.featuredCard}>
+            <div className={styles.featuredMedia}>
+              <Image
+                src={aboutus}
+                alt="Tim DENEXT IT Support dan Service Komputer"
+                fill
+                sizes="(max-width: 992px) 100vw, 420px"
+                className={styles.featuredImg}
+              />
+            </div>
+            <div className={styles.featuredBody}>
+              <span className={styles.meta}>Profil Perusahaan · Jabodetabek</span>
+              <h3 className={styles.featuredTitle}>
+                Partner Teknologi yang Membantu Pertumbuhan Bisnis Anda
+              </h3>
+              <p className={styles.featuredText}>
+                Di DENEXT, kami bukan sekadar penyedia layanan IT — kami menghadirkan
+                solusi cerdas, handal, dan efisien biaya untuk mendukung UMKM hingga
+                perusahaan berkembang lebih cepat dan berkelanjutan.
+              </p>
+            </div>
+          </article>
 
-      {/* Mission & Vision Cards */}
-      <Flex
-        direction={isMobile ? 'column' : 'row'}
-        gap={24}
-        className={styles.fadeInUp}
-      >
-        {/* Mission */}
-        <Paper shadow="lg" radius="xl" p={32} className={styles.card}>
-          <Group mb={16} gap={12}>
-            <Box className={styles.iconContainer}>
-              <IconTarget size={24} color="white" />
-            </Box>
-            <Text component="h3" size="1.6rem" c="#4F8025" fw={800}>
-              Misi Kami
-            </Text>
-          </Group>
-
-          <Text size="lg" fw={300} ta={'justify'} lh={1.6} c="#555">
-            Memberikan solusi IT yang inovatif, terpercaya, dan efisien biaya
-            untuk membantu bisnis berkembang lebih cepat dan berkelanjutan.
-          </Text>
-        </Paper>
-
-        {/* Who We Are */}
-        <Paper shadow="lg" radius="xl" p={32} className={styles.card}>
-          <Group mb={16} gap={12}>
-            <Box className={styles.iconContainer}>
-              <IconUsers size={24} color="white" />
-            </Box>
-            <Text component="h3" size="1.6rem" c="#4F8025" fw={800}>
-              Siapa Kami
-            </Text>
-          </Group>
-
-          <Text size="lg" fw={300} ta={'justify'} lh={1.6} c="#555">
-            Tim profesional di bidang IT yang berpengalaman dalam menangani
-            berbagai kebutuhan teknologi, mulai dari UMKM hingga perusahaan.
-          </Text>
-        </Paper>
-      </Flex>
-    </Box>
+          {/* Right 2x3 Compact Horizontal Split Cards */}
+          <div className={styles.rightGrid}>
+            {HIGHLIGHTS.map((item) => (
+              <article key={item.title} className={styles.splitCard}>
+                <div className={styles.splitThumb}>
+                  <Image
+                    src={item.img}
+                    alt={item.title}
+                    width={92}
+                    height={92}
+                    className={styles.splitImg}
+                  />
+                </div>
+                <div className={styles.splitBody}>
+                  <span className={styles.meta}>{item.meta}</span>
+                  <h3 className={styles.splitTitle}>{item.title}</h3>
+                  <p className={styles.splitDesc}>{item.desc}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
   )
 }

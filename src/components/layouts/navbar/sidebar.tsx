@@ -1,7 +1,8 @@
-'use client';
+'use client'
 
 import Link from 'next/link'
-import { Box, Menu, Burger, Group, Divider, Button } from '@mantine/core'
+import { Menu, Burger, Divider, Button } from '@mantine/core'
+import { IconBrandWhatsapp } from '@tabler/icons-react'
 import { useState } from 'react'
 import styles from './navbar.module.css'
 
@@ -9,97 +10,87 @@ export type NavItem = {
   label: string
   href: string
   section?: string
-  icon?: string
 }
 
-export function MobileMenu({ items }: { items: NavItem[] }) {
+export function MobileMenu({
+  items,
+  isActive,
+}: {
+  items: NavItem[]
+  isActive?: (item: NavItem) => boolean
+}) {
   const [opened, setOpened] = useState(false)
-
   const closeMenu = () => setOpened(false)
 
   return (
-    <Group>
-      <Box hiddenFrom="sm">
-        <Menu
-          opened={opened}
-          onChange={setOpened}
-          position="bottom-end"
-          withArrow
-          shadow="xl"
-          transitionProps={{
-            transition: 'slide-down',
-            duration: 250,
-          }}
-        >
-          {/* BURGER */}
-          <Menu.Target>
-            <div className={styles.burgerWrapper}>
-              <Burger
-                opened={opened}
-                onClick={() => setOpened((o) => !o)}
-                size="sm"
-                className={`${styles.burgerMenu} ${
-                  opened ? styles.burgerOpened : ''
-                }`}
-              />
-              <div className={styles.burgerGlow}></div>
-            </div>
-          </Menu.Target>
+    <Menu
+      opened={opened}
+      onChange={setOpened}
+      position="bottom-end"
+      offset={12}
+      shadow="xl"
+      transitionProps={{
+        transition: 'pop-top-right',
+        duration: 200,
+      }}
+    >
+      <Menu.Target>
+        <div className={styles.burgerWrapper}>
+          <Burger
+            opened={opened}
+            onClick={() => setOpened((o) => !o)}
+            size="sm"
+            color="#ffffff"
+            aria-label="Toggle menu navigasi"
+          />
+        </div>
+      </Menu.Target>
 
-          {/* DROPDOWN */}
-          <Menu.Dropdown
-            pt={24}
-            pb={16}
-            w={240}
-            className={styles.mobileDropdown}
-          >
-            {/* HEADER */}
-            <div className={styles.dropdownHeader}>
-              <div className={styles.headerLine}></div>
-              <span className={styles.headerText}>Menu</span>
-              <div className={styles.headerLine}></div>
-            </div>
+      <Menu.Dropdown w={248} className={styles.mobileDropdown}>
+        <div className={styles.dropdownHeader}>
+          <div className={styles.headerLine} />
+          <span className={styles.headerText}>Navigasi</span>
+          <div className={styles.headerLine} />
+        </div>
 
-            {/* MENU */}
-            {items.map((item, index) => (
-              <Menu.Item
-                key={item.href}
-                component={Link}
-                href={item.href}
-                onClick={closeMenu}
-                className={styles.mobileMenuItem}
-                style={{
-                  animationDelay: `${index * 80}ms`,
-                }}
-              >
-                <span className={styles.menuIcon}>{item.icon}</span>
-                <span className={styles.menuText}>{item.label}</span>
+        {items.map((item) => {
+          const active = isActive ? isActive(item) : false
+          return (
+            <Menu.Item
+              key={item.href}
+              component={Link}
+              href={item.href}
+              onClick={closeMenu}
+              className={`${styles.mobileMenuItem} ${
+                active ? styles.mobileMenuItemActive : ''
+              }`}
+            >
+              <span className={styles.mobileMenuRow}>
+                <span>{item.label}</span>
                 <span className={styles.menuArrow}>→</span>
-              </Menu.Item>
-            ))}
-
-            {/* CTA SECTION 🔥 */}
-            <Divider my="sm" />
-
-            <Menu.Item className={styles.mobileMenuItem}>
-              <Button
-                fullWidth
-                radius="xl"
-                color="green.8"
-                component="a"
-                href="https://wa.me/6285117477481"
-              >
-                Konsultasi Gratis
-              </Button>
+              </span>
             </Menu.Item>
+          )
+        })}
 
-            {/* FOOTER DOT */}
-            <div className={styles.dropdownFooter}>
-              <div className={styles.footerDot}></div>
-            </div>
-          </Menu.Dropdown>
-        </Menu>
-      </Box>
-    </Group>
+        <Divider my="sm" color="rgba(30, 107, 53, 0.12)" />
+
+        <div className={styles.mobileCtaWrapper}>
+          <Button
+            fullWidth
+            radius="xl"
+            color="green.8"
+            component="a"
+            href="https://wa.me/6285117477481?text=Halo%2C%20saya%20tertarik%20untuk%20konsultasi%20terkait%20layanan%20IT%20Denext."
+            target="_blank"
+            rel="noopener noreferrer"
+            leftSection={<IconBrandWhatsapp size={18} />}
+            onClick={closeMenu}
+          >
+            Konsultasi Gratis
+          </Button>
+        </div>
+      </Menu.Dropdown>
+    </Menu>
   )
 }

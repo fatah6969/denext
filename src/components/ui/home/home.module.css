@@ -1,444 +1,457 @@
-/* Home Section Main Container */
-.homeContainer {
+/* BCA-Inspired Full-Bleed Dark-Scrim Hero */
+
+.heroSection {
   position: relative;
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #ffffff;
   overflow: hidden;
-  /* background: linear-gradient(135deg, #f8fffe 0%, #f0f9f4 50%, #ecfdf5 100%); */
+  padding-top: 88px;
 }
 
-/* Animated Background Elements */
-.homeContainer::before {
-  content: '';
+.heroBackdrop {
   position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  /* background:
-    radial-gradient(circle at 20% 80%, rgba(79, 128, 37, 0.05) 0%, transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.05) 0%, transparent 50%),
-    radial-gradient(circle at 40% 40%, rgba(34, 197, 94, 0.03) 0%, transparent 50%); */
-  animation: floatingBackground 20s ease-in-out infinite;
-  z-index: -1;
+  inset: 0;
+  z-index: 0;
 }
 
-@keyframes floatingBackground {
-  0%,
-  100% {
-    transform: translate(0px, 0px) rotate(0deg);
-  }
-  33% {
-    transform: translate(30px, -30px) rotate(120deg);
-  }
-  66% {
-    transform: translate(-20px, 20px) rotate(240deg);
-  }
-}
-
-/* Text Animation Classes */
-.heroTitle {
-  animation: slideInUp 1s ease-out;
-  position: relative;
-}
-
-/* .heroTitle::after {
-  content: '';
-  position: absolute;
-  bottom: -5px;
-  left: 0;
-  width: 0;
-  height: 4px;
-  background: linear-gradient(90deg, #4F8025, #10b981);
-  animation: underlineExpand 1.5s ease-out 0.5s forwards;
-  border-radius: 2px;
-} */
-
-.heroSubtitle {
-  animation: slideInUp 1s ease-out 0.2s both;
-}
-
-.heroDescription {
-  animation: fadeInUp 1s ease-out 0.4s both;
-  position: relative;
-}
-
-.heroButton {
-  animation: fadeInUp 1s ease-out 0.6s both;
-}
-
-/* Image Container Animations */
-.heroImageContainer {
-  animation: fadeInRight 1.2s ease-out 0.3s both;
-  position: relative;
-}
-
-.heroImageDesktop {
-  transition: transform 0.3s ease, filter 0.3s ease;
-  border-radius: 20px;
-  box-shadow: 0 20px 60px rgba(79, 128, 37, 0.15);
-}
-
-.heroImageDesktop:hover {
-  transform: scale(1.02) translateY(-5px);
-  filter: brightness(1.05);
-  box-shadow: 0 30px 80px rgba(79, 128, 37, 0.2);
-}
-
-.heroImageMobile {
-  animation: bounceIn 1s ease-out 0.5s both;
-  border-radius: 50%;
-  box-shadow: 0 10px 30px rgba(79, 128, 37, 0.2);
-  display: block;
-  /* Responsive sizing berdasarkan viewport height dan width */
-  width: min(40vh, 70vw, 300px);
-  height: min(40vh, 70vw, 300px);
+.heroBgImage {
   object-fit: cover;
-  margin: 0 auto;
+  object-position: center 25%;
 }
 
-/* Content Vector Styling */
-.contentVector {
-  animation: floatingVector 6s ease-in-out infinite;
-  opacity: 0.7;
-  transition: opacity 0.3s ease;
-}
-
-.contentVector:hover {
-  opacity: 1;
-}
-
-@keyframes floatingVector {
-  0%,
-  100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-20px) rotate(5deg);
-  }
-}
-
-/* Button Enhancements */
-.exploreButton {
-  position: relative;
-  overflow: hidden;
-  transform: translateY(0);
-  transition: all 0.3s ease;
-  background: linear-gradient(135deg, #4f8025, #16a34a) !important;
-  box-shadow: 0 4px 15px rgba(79, 128, 37, 0.3);
-}
-
-.exploreButton::before {
-  content: '';
+.heroScrim {
   position: absolute;
-  top: 0;
-  left: -100%;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 22, 41, 0.78) 0%,
+    rgba(5, 22, 41, 0.64) 48%,
+    rgba(5, 22, 41, 0.86) 100%
+  );
+}
+
+.heroInner {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  padding-top: 24px;
+  padding-bottom: 34px;
+}
+
+.heroColumn {
   width: 100%;
-  height: 100%;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.heroEyebrow {
+  margin: 0 0 -10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(134, 239, 172, 0.95);
+}
+
+/* 1. Typographic Search Bar */
+.searchForm {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.85);
+  padding-bottom: 10px;
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: clamp(1.5rem, 3.2vw, 2.85rem);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.searchInput::placeholder {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.searchButton {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  background: #1e6b35;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.searchButton:hover {
+  background: #144d25;
+  transform: scale(1.05);
+}
+
+/* 2. Featured Banner Carousel */
+.bannerCard {
+  position: relative;
+  width: 100%;
+  min-height: 196px;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3);
+}
+
+.bannerImage {
+  object-fit: cover;
+  object-position: center;
+}
+
+.bannerOverlay {
+  position: absolute;
+  inset: 0;
   background: linear-gradient(
     90deg,
-    transparent,
-    rgba(255, 255, 255, 0.2),
-    transparent
+    rgba(5, 22, 41, 0.88) 0%,
+    rgba(5, 22, 41, 0.68) 58%,
+    rgba(5, 22, 41, 0.25) 100%
   );
-  transition: left 0.5s;
 }
 
-.exploreButton:hover::before {
-  left: 100%;
-}
-
-.exploreButton:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(79, 128, 37, 0.4);
-}
-
-/* Text Highlight Effects */
-.highlightGreen {
+.bannerContent {
   position: relative;
-  background: linear-gradient(135deg, #4f8025, #16a34a);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: textGlow 2s ease-in-out infinite alternate;
+  z-index: 2;
+  padding: 24px 48px 34px 28px;
+  max-width: 560px;
 }
 
-.highlightTeal {
-  position: relative;
-  background: linear-gradient(135deg, #0d9488, #14b8a6);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: textGlow 2s ease-in-out infinite alternate 0.5s;
+.bannerTag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #86efac;
+  margin-bottom: 6px;
 }
 
-@keyframes textGlow {
-  from {
-    filter: brightness(1);
-    text-shadow: 0 0 5px rgba(79, 128, 37, 0.3);
-  }
-  to {
-    filter: brightness(1.2);
-    text-shadow: 0 0 10px rgba(79, 128, 37, 0.5);
-  }
+.bannerTitle {
+  margin: 0 0 6px;
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.22;
+  color: #ffffff;
 }
 
-/* Typing Animation for Main Title */
-.typingAnimation {
-  overflow: hidden;
-  border-right: 3px solid #4f8025;
-  white-space: nowrap;
-  animation: typing 3s steps(20) 0.5s 1 normal both, blinking 1s infinite;
+.bannerSubtitle {
+  margin: 0 0 12px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.82);
 }
 
-@keyframes typing {
-  from {
-    width: 0;
-  }
-  to {
-    width: 100%;
-  }
-}
-
-@keyframes blinking {
-  50% {
-    border-color: transparent;
-  }
-}
-
-/* Keyframe Animations */
-@keyframes slideInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeInRight {
-  from {
-    opacity: 0;
-    transform: translateX(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes bounceIn {
-  0% {
-    opacity: 0;
-    transform: scale(0.3);
-  }
-  50% {
-    transform: scale(1.05);
-  }
-  70% {
-    transform: scale(0.9);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes underlineExpand {
-  to {
-    width: 100%;
-  }
-}
-
-/* Floating Particles Effect */
-.floatingParticles {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: -1;
-}
-
-.particle {
-  position: absolute;
-  width: 4px;
-  height: 4px;
-  background: rgba(79, 128, 37, 0.3);
-  border-radius: 50%;
-  animation: floatUp 15s infinite linear;
-}
-
-.particle:nth-child(1) {
-  left: 10%;
-  animation-delay: 0s;
-}
-.particle:nth-child(2) {
-  left: 20%;
-  animation-delay: 2s;
-}
-.particle:nth-child(3) {
-  left: 30%;
-  animation-delay: 4s;
-}
-.particle:nth-child(4) {
-  left: 40%;
-  animation-delay: 6s;
-}
-.particle:nth-child(5) {
-  left: 50%;
-  animation-delay: 8s;
-}
-.particle:nth-child(6) {
-  left: 60%;
-  animation-delay: 10s;
-}
-.particle:nth-child(7) {
-  left: 70%;
-  animation-delay: 12s;
-}
-.particle:nth-child(8) {
-  left: 80%;
-  animation-delay: 14s;
-}
-.particle:nth-child(9) {
-  left: 90%;
-  animation-delay: 16s;
-}
-
-@keyframes floatUp {
-  0% {
-    opacity: 0;
-    transform: translateY(100vh) scale(0);
-  }
-  10% {
-    opacity: 1;
-  }
-  90% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-100vh) scale(1);
-  }
-}
-
-/* Mobile Image Container - positioning di tengah bawah */
-.mobileImageContainer {
-  position: absolute;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  justify-content: center;
+.bannerLink {
+  display: inline-flex;
   align-items: center;
-  z-index: 10;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #86efac;
+  text-decoration: none;
+  transition: gap 0.2s ease, color 0.2s ease;
 }
 
-/* Responsive Design */
+.bannerLink:hover {
+  color: #ffffff;
+  gap: 10px;
+}
+
+.carouselArrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(5, 22, 41, 0.55);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.carouselArrow:hover {
+  background: #1e6b35;
+}
+
+.arrowLeft {
+  left: 10px;
+  display: none;
+}
+
+.bannerCard:hover .arrowLeft {
+  display: inline-flex;
+}
+
+.arrowRight {
+  right: 12px;
+}
+
+.carouselDots {
+  position: absolute;
+  bottom: 12px;
+  left: 28px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.45);
+  padding: 0;
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.dotActive {
+  width: 24px;
+  background: #4ade80;
+}
+
+/* 3. Quick-Access Frosted Glass Cards */
+.quickAccessBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.quickHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.quickTitle {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.quickAllLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.quickAllLink:hover {
+  color: #86efac;
+}
+
+.quickGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.quickCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-height: 118px;
+  padding: 16px 12px 14px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.52);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  text-decoration: none;
+  transition: background-color 0.22s ease, transform 0.22s ease, border-color 0.22s ease;
+}
+
+.quickCard:hover {
+  background: rgba(30, 107, 53, 0.82);
+  border-color: rgba(134, 239, 172, 0.5);
+  transform: translateY(-3px);
+}
+
+.quickIcon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+  color: #86efac;
+}
+
+.quickCard:hover .quickIcon {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.quickCardTitle {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #ffffff;
+}
+
+.quickCardDesc {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.quickCard:hover .quickCardDesc {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Scroll Cue */
+.scrollCue {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  padding-bottom: 8px;
+  transition: color 0.2s ease;
+}
+
+.scrollCue:hover {
+  color: #ffffff;
+}
+
+@media (min-width: 1180px) {
+  .scrollCue {
+    display: inline-flex;
+  }
+}
+
+/* 4. Bottom Ticker Bar */
+.tickerBar {
+  position: relative;
+  z-index: 2;
+  background: rgba(5, 22, 41, 0.78);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 12px 0;
+}
+
+.tickerInner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tickerInner::-webkit-scrollbar {
+  display: none;
+}
+
+.tickerHeading {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tickerItems {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: nowrap;
+}
+
+.tickerItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  font-size: 0.82rem;
+}
+
+.tickerDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4ade80;
+}
+
+.tickerLabel {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.tickerValue {
+  font-weight: 600;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
 @media (max-width: 768px) {
-  .homeContainer {
-    position: relative;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+  .heroSection {
+    min-height: auto;
+    padding-top: 78px;
   }
 
-  .homeContainer::before {
-    display: none; /* Reduce animations on mobile for performance */
+  .heroInner {
+    padding-top: 20px;
+    padding-bottom: 24px;
   }
 
-  .heroTitle {
-    text-align: center;
+  .searchButton {
+    width: 46px;
+    height: 46px;
   }
 
-  .heroImageContainer {
-    position: relative; /* supaya bisa diatur secara fleksibel */
-    height: clamp(40vh, 50vh, 60vh);
-    display: flex !important;
-    justify-content: center !important; /* horizontal center */
-    align-items: center !important; /* vertical center */
-    transform: none; /* jangan geser ke kiri */
-    bottom: auto; /* reset supaya ga ngaruh */
+  .bannerContent {
+    padding: 20px 20px 36px;
   }
 
-  .heroImageMobile {
-    max-height: 60vh;
-    max-width: 80vw; /* biar tetap proporsional */
-    height: auto;
-    width: auto;
-  }
-
-  .exploreButton {
-    width: 100%;
-    max-width: 200px;
-  }
-
-  .contentVector {
-    display: none;
-  }
-
-  .heroButton {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-}
-
-/* Responsive breakpoints untuk HP yang lebih kecil */
-@media (max-width: 480px) {
-  .heroTitle::after {
-    display: none;
-  }
-
-  .typingAnimation {
-    border-right: none;
-    animation: slideInUp 1s ease-out;
-  }
-
-  .heroImageMobile {
-    width: min(30vh, 55vw, 200px);
-    height: min(30vh, 55vw, 200px);
-  }
-
-  .heroImageContainer {
-    bottom: 20px !important;
-  }
-}
-
-/* Accessibility */
-@media (prefers-reduced-motion: reduce) {
-  .heroTitle,
-  .heroSubtitle,
-  .heroDescription,
-  .heroButton,
-  .heroImageContainer,
-  .heroImageMobile,
-  .contentVector,
-  .floatingBackground,
-  .floatingVector,
-  .typingAnimation {
-    animation: none !important;
-  }
-
-  .heroImageDesktop:hover {
-    transform: none;
-  }
-
-  .exploreButton:hover {
-    transform: none;
+  .quickGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

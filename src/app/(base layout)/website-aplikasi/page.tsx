@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { ServicePage } from '@/components/ui/servicePage/ServicePage'
 
 export const metadata: Metadata = {
-  title: 'Website & Aplikasi Web - Deweloper',
+  title: 'Website & Aplikasi Web - Jasa Pembuatan Website',
   description:
     'Jasa pembuatan website dan aplikasi web: desain, pengembangan responsif, domain/SSL, maintenance, dan optimasi SEO untuk UMKM dan perusahaan.',
   keywords: [

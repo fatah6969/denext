@@ -4,7 +4,7 @@ import { ServicePage } from '@/components/ui/servicePage/ServicePage'
 export const metadata: Metadata = {
   title: 'Cloud & Email Hosting - Google Workspace & Microsoft 365',
   description:
-    'Jasa migresi dan pengelolaan email bisnis cloud: Google Workspace, Microsoft 365, Zoho Mail, konfigurasi SPF/DKIM/DMARC, dan keamanan email.',
+    'Jasa migrasi dan pengelolaan email bisnis cloud: Google Workspace, Microsoft 365, Zoho Mail, konfigurasi SPF/DKIM/DMARC, dan keamanan email.',
   keywords: [
     'google workspace jakarta',
     'microsoft 365',
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Cloud & Email Hosting - DENEXT',
     description:
-      'Jasa migresi dan pengelolaan email bisnis cloud: Google Workspace, Microsoft 365, Zoho Mail, dan keamanan email.',
+      'Jasa migrasi dan pengelolaan email bisnis cloud: Google Workspace, Microsoft 365, Zoho Mail, dan keamanan email.',
     url: 'https://www.denext.biz.id/cloud-email-hosting',
     images: ['/og-banner.png'],
   },

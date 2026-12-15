@@ -3,116 +3,115 @@
 import {
   Button,
   Group,
-  Paper,
   SimpleGrid,
   Text,
   Textarea,
   TextInput,
 } from "@mantine/core";
+import { IconSend } from "@tabler/icons-react";
 import { ContactIconsList } from "./ContactIcons";
 import classes from "./GetInTouch.module.css";
 
 export function GetInTouch() {
   return (
-    <Paper
-      id="contact-us"
-      shadow="0"
-      radius="lg"
-      px={{ base: 20, sm: 100 }}
-      bg="transparent"
-      pt={72}
-      pb={36}
-      className={classes.container}
-    >
-      <div className={classes.wrapper}>
-        
-        {/* LEFT SIDE */}
-        <div className={classes.contacts}>
-          <div className={classes.contactsContent}>
-            <Text component="h2" size="xl" fw={700} c="#fff">
-              Hubungi Kami
-            </Text>
-            <ContactIconsList />
-          </div>
-          <div className={classes.contactsDecoration}></div>
+    <section id="contact-us" className={classes.section}>
+      <div className="bcaContainer">
+        <div className={classes.headerRow}>
+          <h2 className={classes.sectionTitle}>Hubungi &amp; Konsultasi</h2>
+          <p className={classes.headerNote}>
+            Respon cepat untuk konsultasi proyek, maintenance kantor, dan IT support
+          </p>
         </div>
 
-        {/* FORM */}
-        <form 
-          className={classes.form}
-          action="https://formspree.io/f/movwpgqv"
-          method="POST"
-        >
-          <div className={classes.formHeader}>
-            <Text component="h3" fz="lg" fw={700} className={classes.title}>
-              Konsultasi Sekarang
-            </Text>
-            <Text size="sm" c="dimmed" className={classes.subtitle}>
-              Diskusikan kebutuhan IT bisnis Anda bersama tim kami
-            </Text>
+        <div className={classes.wrapper}>
+          {/* LEFT SIDE */}
+          <div className={classes.contacts}>
+            <div className={classes.contactsContent}>
+              <Text component="h3" size="1.35rem" fw={700} c="#ffffff" mb={6}>
+                Informasi Kontak
+              </Text>
+              <Text size="sm" c="rgba(255, 255, 255, 0.8)" mb={24} lh={1.6}>
+                Hubungi tim DENEXT melalui email, telepon, atau WhatsApp untuk
+                penjadwalan survei dan penawaran layanan.
+              </Text>
+              <ContactIconsList />
+            </div>
           </div>
 
-          <div className={classes.fields}>
-            <SimpleGrid cols={{ base: 1, sm: 2 }}>
-              
-              <div className={classes.inputWrapper}>
+          {/* FORM */}
+          <form
+            className={classes.form}
+            action="https://formspree.io/f/movwpgqv"
+            method="POST"
+          >
+            <div className={classes.formHeader}>
+              <Text component="h3" fz="1.25rem" fw={700} className={classes.title}>
+                Webform Konsultasi
+              </Text>
+              <Text size="sm" c="#6c6c6c" className={classes.subtitle}>
+                Isi detail kebutuhan IT bisnis Anda dan tim kami akan segera menghubungi Anda.
+              </Text>
+            </div>
+
+            <div className={classes.fields}>
+              <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
                 <TextInput
                   label="Nama"
                   name="name"
                   placeholder="Masukkan nama Anda"
                   required
+                  radius="md"
                   className={classes.input}
                 />
-              </div>
 
-              <div className={classes.inputWrapper}>
                 <TextInput
                   label="Email"
                   name="email"
+                  type="email"
                   placeholder="email@perusahaan.com"
                   required
+                  radius="md"
                   className={classes.input}
                 />
-              </div>
-            </SimpleGrid>
+              </SimpleGrid>
 
-            <div className={classes.inputWrapper}>
               <TextInput
                 mt="md"
                 label="Subjek"
                 name="subject"
-                placeholder="Contoh: Setup Server / Jaringan"
+                placeholder="Contoh: Setup Server / Maintenance Kantor"
                 required
+                radius="md"
                 className={classes.input}
               />
-            </div>
 
-            <div className={classes.inputWrapper}>
               <Textarea
                 mt="md"
                 label="Pesan"
                 name="message"
                 placeholder="Jelaskan kebutuhan Anda secara singkat..."
-                minRows={3}
+                minRows={4}
+                autosize
                 required
+                radius="md"
                 className={classes.textarea}
               />
-            </div>
 
-            <Group justify="flex-end" mt="md">
-              <Button
-                type="submit"
-                color="green"
-                className={classes.control}
-                size="md"
-              >
-                <span className={classes.buttonText}>Kirim Pesan</span>
-                <div className={classes.buttonRipple}></div>
-              </Button>
-            </Group>
-          </div>
-        </form>
+              <Group justify="flex-end" mt="xl">
+                <Button
+                  type="submit"
+                  radius="xl"
+                  size="md"
+                  rightSection={<IconSend size={16} />}
+                  className={classes.control}
+                >
+                  Kirim Pesan
+                </Button>
+              </Group>
+            </div>
+          </form>
+        </div>
       </div>
-    </Paper>
+    </section>
   );
 }

@@ -2,7 +2,8 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Box, Button, Flex, Group, Text } from '@mantine/core'
+import { Box, Flex, Group, Text } from '@mantine/core'
+import { IconMapPin, IconSearch } from '@tabler/icons-react'
 import Image from 'next/image'
 import { useEffect, useMemo, useState } from 'react'
 
@@ -19,22 +20,21 @@ export function Navbar() {
   const items = useMemo<NavItem[]>(
     () => [
       { label: 'Beranda', href: isHome ? '/#home' : '/', section: 'home' },
-      { label: 'Tentang Kami', href: isHome ? '/#about-us' : '/about', section: 'about-us' },
       { label: 'Layanan', href: isHome ? '/#our-service' : '/services', section: 'our-service' },
+      { label: 'Tentang DENEXT', href: isHome ? '/#about-us' : '/about', section: 'about-us' },
       { label: 'Klien', href: '/#client', section: 'client' },
       { label: 'Kontak', href: isHome ? '/#contact-us' : '/contact', section: 'contact-us' },
     ],
     [isHome],
   )
 
-  // Scroll-aware navbar (bg solid)
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
-    window.addEventListener('scroll', onScroll)
+    const onScroll = () => setScrolled(window.scrollY > 36)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Highlight active section on the one-page homepage
   useEffect(() => {
     if (!isHome) return undefined
 
@@ -48,7 +48,7 @@ export function Navbar() {
           if (entry.isIntersecting) setActiveSection(entry.target.id)
         })
       },
-      { rootMargin: '-45% 0px -55% 0px', threshold: 0 },
+      { rootMargin: '-35% 0px -55% 0px', threshold: 0 },
     )
 
     sections.forEach((section) => observer.observe(section))
@@ -60,59 +60,86 @@ export function Navbar() {
     return pathname === item.href
   }
 
+  const solidHeader = scrolled || !isHome
+
   return (
     <Box
-      h="70px"
-      px={0}
-      className={`${classes.navbarWrapper} ${scrolled ? classes.scrolled : ''}`}
+      component="header"
+      className={`${classes.navbarWrapper} ${solidHeader ? classes.scrolled : ''}`}
     >
-      <Group justify="space-between" className={classes.navbarContainer} py="12px" px="24px">
-        {/* Logo */}
-        <Link href="/" aria-label="DENEXT beranda" className={classes.logoContainer}>
-          <Flex align="center">
-            <Image src={iconLogo} alt="" height={40} />
-            <Flex direction="column" ml={8}>
-              <Text fw={700} size="1.3rem" className={classes.logoText}>
-                DENEXT
-              </Text>
-              <Text size="8px" c="dimmed">
-                DELIVERING THE NEXT INNOVATION
-              </Text>
+      <div className="bcaContainer">
+        <Group
+          component="nav"
+          aria-label="Navigasi utama"
+          justify="space-between"
+          className={classes.navbarInner}
+        >
+          {/* Left Brand Mark */}
+          <Link href="/" aria-label="DENEXT beranda" className={classes.logoContainer}>
+            <Flex align="center" gap={10}>
+              <div className={classes.logoIconWrap}>
+                <Image src={iconLogo} alt="Logo DENEXT" height={34} width={34} priority />
+              </div>
+              <Flex direction="column">
+                <Text fw={800} size="1.35rem" className={classes.logoText}>
+                  DENEXT
+                </Text>
+                <Text className={classes.logoTagline}>
+                  Delivering The Next Innovation
+                </Text>
+              </Flex>
             </Flex>
-          </Flex>
-        </Link>
+          </Link>
 
-        {/* Desktop Menu */}
-        <Group gap="lg" visibleFrom="sm">
-          {items.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={isActive(item) ? 'page' : undefined}
-              className={`${classes.navLink} ${isActive(item) ? classes.active : ''}`}
-            >
-              {item.label}
-            </Link>
-          ))}
+          {/* Right Navigation & Controls */}
+          <Group gap={32} visibleFrom="md">
+            <Group gap={28}>
+              {items.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActive(item) ? 'page' : undefined}
+                  className={`${classes.navLink} ${isActive(item) ? classes.active : ''}`}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </Group>
+
+            <Group gap={14}>
+              <Link
+                href={isHome ? '/#home' : '/services'}
+                aria-label="Cari layanan"
+                className={classes.utilityIcon}
+                onClick={() => {
+                  const input = document.getElementById('hero-service-search')
+                  if (input) input.focus()
+                }}
+              >
+                <IconSearch size={19} stroke={1.8} />
+              </Link>
+              <Link
+                href={isHome ? '/#contact-us' : '/contact'}
+                aria-label="Lokasi & area layanan"
+                className={classes.utilityIcon}
+              >
+                <IconMapPin size={19} stroke={1.8} />
+              </Link>
+              <Link
+                href={isHome ? '/#contact-us' : '/contact'}
+                className={classes.pillCta}
+              >
+                Konsultasi
+              </Link>
+            </Group>
+          </Group>
+
+          {/* Mobile Menu */}
+          <Box hiddenFrom="md">
+            <MobileMenu items={items} isActive={isActive} />
+          </Box>
         </Group>
-
-        {/* CTA */}
-        <Box visibleFrom="sm">
-          <Button
-            component={Link}
-            href={isHome ? '/#contact-us' : '/contact'}
-            variant="outline"
-            color="green.8"
-            radius="xl"
-            className={classes.contactButton}
-          >
-            Konsultasi
-          </Button>
-        </Box>
-
-        {/* Mobile */}
-        <MobileMenu items={items} />
-      </Group>
+      </div>
     </Box>
   )
 }

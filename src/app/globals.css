@@ -1,49 +1,89 @@
 :root {
-  font-family: "Roboto, sans-serif";
+  font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --denext-primary: #1e6b35;
+  --denext-primary-dark: #144d25;
+  --denext-primary-light: #e8f5ec;
+  --denext-surface: #ffffff;
+  --denext-surface-alt: #f1f5f8;
+  --denext-navy: #051629;
+  --denext-text: #111827;
+  --denext-muted: #6c6c6c;
+  --denext-rail-width: 72px;
 }
 
-body {
-  margin: 0;
-  padding: 0;
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  background-color: #f3f5f6;
-  /* background-color: #f33; */
-}
-
-/* CUSTOM SCROLL BAR */
-
-/* width */
-::-webkit-scrollbar {
-  width: 7px;
-}
-
-/* Track */
-::-webkit-scrollbar-track {
-  background: #f1f1f1;
-}
-
-/* Handle */
-::-webkit-scrollbar-thumb {
-  border-radius: 10px;
-  background: #2c4b807c;
-}
-
-/* Handle on hover */
-::-webkit-scrollbar-thumb:hover {
-  background: #2c4b80;
 }
 
 html {
   scroll-behavior: smooth;
 }
-/* ==========================================================================
-   Focus visible — consistent focus ring for non-Mantine interactive elements
-   (navbar links, mobile sidebar links, client cards, green links on home).
-   Mantine components keep their own focus styles (higher specificity wins).
-   ========================================================================== */
 
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+  color: var(--denext-text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* BCA-style global section container clearing the fixed right action rail on desktop */
+.bcaContainer {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+@media (min-width: 992px) {
+  .bcaContainer {
+    padding-left: 48px;
+    padding-right: 112px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .bcaContainer {
+    padding-left: 96px;
+    padding-right: 144px;
+  }
+}
+
+/* Ensure anchor navigation clears the fixed header */
+section[id],
+div[id="home"],
+div[id="about-us"],
+div[id="our-service"],
+div[id="client"],
+div[id="contact-us"] {
+  scroll-margin-top: 84px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f8;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: rgba(30, 107, 53, 0.35);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(30, 107, 53, 0.7);
+}
+
+/* Focus ring */
 *:focus-visible {
-  outline: 2px solid var(--mantine-color-green-8);
+  outline: 2px solid var(--denext-primary);
   outline-offset: 2px;
-  box-shadow: 0 0 0 1px #ffffff;
 }

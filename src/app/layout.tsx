@@ -122,7 +122,7 @@ const structuredData = {
         "@type": "ImageObject",
         "url": "https://www.denext.biz.id/favicon.png"
       },
-      "email": "info.denext@gmail.com",
+      "email": "info@denext.biz.id",
       "telephone": "+6285117477481",
       "sameAs": ["https://www.instagram.com/denext.id"]
     },
@@ -133,7 +133,7 @@ const structuredData = {
       "url": "https://www.denext.biz.id",
       "image": "https://www.denext.biz.id/og-banner.png",
       "telephone": "+6285117477481",
-      "email": "info.denext@gmail.com",
+      "email": "info@denext.biz.id",
       "priceRange": "Rp",
       "description":
         "Jasa service komputer, IT support onsite & remote, maintenance kantor, Linux server, Mikrotik, CCTV, jaringan, email server Zimbra, dan backup disaster recovery di Jabodetabek.",
@@ -196,27 +196,26 @@ export default function RootLayout({
     <html lang="id" suppressHydrationWarning>
       <body className={`${roboto.className}`}>
         <MantineProvider theme={theme}>{children}</MantineProvider>
-      </body>
 
-      {/* Google Analytics */}
-      <Script
-        strategy="afterInteractive"
-        src="https://www.googletagmanager.com/gtag/js?id=G-ZT2G9T1CSM"
-      />
-      <Script id="gtag-init" strategy="afterInteractive">
-        {`
+        {/* Google Analytics */}
+        <Script
+          strategy="afterInteractive"
+          src="https://www.googletagmanager.com/gtag/js?id=G-ZT2G9T1CSM"
+        />
+        <Script id="gtag-init" strategy="afterInteractive">
+          {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){window.dataLayer.push(arguments);}
             gtag('js', new Date());
             gtag('config', 'G-ZT2G9T1CSM');
           `}
-      </Script>
+        </Script>
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
-      
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
+      </body>
     </html>
   );
 }

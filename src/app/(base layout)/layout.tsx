@@ -2,7 +2,9 @@
 
 import { Footer } from '@/components/layouts/footer/footer'
 import { Navbar } from '@/components/layouts/navbar/navbar'
-import { Box, Container, Stack } from '@mantine/core'
+import { RightActionRail } from '@/components/layouts/rightRail/RightActionRail'
+import { WhatsappFloating } from '@/components/layouts/whatsapp/whatsapp'
+import { Box } from '@mantine/core'
 
 export default function RootLayout({
   children,
@@ -10,12 +12,14 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <Container fluid px="md">
-      <Stack>
-        <Navbar />
-        <Box pt={{ base: 96, sm: 112 }}>{children}</Box>
-      </Stack>
+    <Box bg="#ffffff" mih="100vh">
+      <Navbar />
+      <RightActionRail />
+      <Box component="main" className="bcaContainer" pt={{ base: 92, sm: 112 }}>
+        {children}
+      </Box>
       <Footer />
-    </Container>
+      <WhatsappFloating />
+    </Box>
   )
 }
