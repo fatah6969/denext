@@ -4,7 +4,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { Box, Flex, Text } from "@mantine/core";
 import {
-  IconBrandInstagram,
   IconBrandWhatsapp,
   IconMail,
   IconMapPin,
@@ -134,17 +133,16 @@ export function Footer() {
             </Flex>
           </div>
 
-          {/* Column 3: Layanan & Media Sosial */}
+          {/* Column 3: Layanan Populer */}
           <div>
             <Text size="xs" fw={600} c="rgba(255,255,255,0.65)" mb={10} tt="uppercase" style={{ letterSpacing: "0.06em" }}>
-              Layanan &amp; Media Sosial
+              Layanan Populer
             </Text>
             <div
               style={{
                 display: "grid",
                 gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
                 gap: "10px 18px",
-                marginBottom: 14,
               }}
             >
               <Link href="/service-komputer-jakarta" style={{ color: "#ffffff", textDecoration: "none", fontSize: "0.85rem" }}>
@@ -160,23 +158,6 @@ export function Footer() {
                 Instalasi CCTV
               </Link>
             </div>
-            <a
-              href="https://www.instagram.com/denext.id"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 6,
-                color: "#86efac",
-                fontSize: "0.85rem",
-                textDecoration: "underline",
-                textUnderlineOffset: "4px",
-              }}
-            >
-              <IconBrandInstagram size={15} />
-              <span>@denext.id</span>
-            </a>
           </div>
         </div>
 

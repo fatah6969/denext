@@ -123,8 +123,7 @@ const structuredData = {
         "url": "https://www.denext.biz.id/favicon.png"
       },
       "email": "info@denext.biz.id",
-      "telephone": "+6285117477481",
-      "sameAs": ["https://www.instagram.com/denext.id"]
+      "telephone": "+6285117477481"
     },
     {
       "@type": "LocalBusiness",
@@ -146,7 +145,6 @@ const structuredData = {
       "areaServed": ["Jakarta", "Bogor", "Depok", "Tangerang", "Bekasi"].map(
         (name) => ({ "@type": "City", name })
       ),
-      "sameAs": ["https://www.instagram.com/denext.id"],
       "parentOrganization": {
         "@id": "https://www.denext.biz.id/#organization"
       },
