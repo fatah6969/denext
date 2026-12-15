@@ -8,7 +8,6 @@ import {
   Textarea,
   TextInput,
 } from "@mantine/core";
-import { IconSend } from "@tabler/icons-react";
 import { ContactIconsList } from "./ContactIcons";
 import classes from "./GetInTouch.module.css";
 
@@ -102,7 +101,6 @@ export function GetInTouch() {
                   type="submit"
                   radius="xl"
                   size="md"
-                  rightSection={<IconSend size={16} />}
                   className={classes.control}
                 >
                   Kirim Pesan
