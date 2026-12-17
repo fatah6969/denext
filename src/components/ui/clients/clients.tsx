@@ -25,7 +25,7 @@ const CLIENT_LOGOS = [
   {
     name: 'Lembaga Psikologi Perspective',
     logo: '/clients/Lpp_Logo.png',
-    url: 'https://psikotes.psikologiperspective.com/',
+    url: 'https://psikologiperspective.com/',
     description: 'Layanan Psikologi',
   },
   {
