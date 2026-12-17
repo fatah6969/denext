@@ -9,7 +9,6 @@ import {
   IconMapPin,
   IconPhone,
 } from "@tabler/icons-react";
-import iconLogo from "../../../../public/favicon.png";
 
 export function Footer() {
   return (
@@ -35,7 +34,7 @@ export function Footer() {
               padding: 4,
             }}
           >
-            <Image src={iconLogo} alt="Logo DENEXT" width={36} height={36} />
+            <Image src="/favicon.png" alt="Logo DENEXT" width={36} height={36} />
           </Box>
           <Box>
             <Text fw={800} size="1.45rem" c="#ffffff" lh={1.05} style={{ letterSpacing: "0.04em" }}>

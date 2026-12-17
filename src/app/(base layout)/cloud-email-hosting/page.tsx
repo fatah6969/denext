@@ -21,11 +21,19 @@ export const metadata: Metadata = {
     url: 'https://www.denext.biz.id/cloud-email-hosting',
     images: ['/og-banner.png'],
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Cloud & Email Hosting - DENEXT',
+    description:
+      'Jasa migrasi dan pengelolaan email bisnis cloud: Google Workspace, Microsoft 365, Zoho Mail, dan keamanan email.',
+    images: ['/og-banner.png'],
+  },
 }
 
 export default function CloudEmailHostingPage() {
   return (
     <ServicePage
+      slug="/cloud-email-hosting"
       title="Cloud & Email Hosting"
       description="Email bisnis dan layanan cloud yang terkelola dengan baik, aman, dan mudah digunakan."
       intro="Kami membantu migrasi dan pengelolaan email bisnis serta layanan cloud, termasuk konfigurasi domain, keamanan email, dan integrasi penyimpanan data agar tim dapat bekerja dari mana saja."

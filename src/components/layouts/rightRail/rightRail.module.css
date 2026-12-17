@@ -1,4 +1,4 @@
-/* Signature BCA-style fixed right vertical action rail */
+/* Sleek dark-navy glassmorphic right vertical action rail with emerald accent */
 
 .rail {
   position: fixed;
@@ -9,8 +9,11 @@
   z-index: 950;
   display: none;
   flex-direction: column;
-  background: #1e6b35;
-  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.14);
+  background: rgba(5, 22, 41, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: -6px 0 24px rgba(5, 22, 41, 0.2);
   transition: width 0.28s cubic-bezier(0.4, 0, 0.2, 1);
   overflow: hidden;
 }
@@ -20,16 +23,30 @@
 }
 
 .railItem {
+  position: relative;
   flex: 1;
   display: flex;
   align-items: center;
   gap: 14px;
   padding: 0 24px;
-  color: #ffffff;
+  color: rgba(255, 255, 255, 0.88);
   text-decoration: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   white-space: nowrap;
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.railItem::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 18%;
+  bottom: 18%;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: #4ade80;
+  opacity: 0;
+  transition: opacity 0.2s ease;
 }
 
 .railItem:last-child {
@@ -37,8 +54,32 @@
 }
 
 .railItem:hover {
-  background: #ffffff;
-  color: #1e6b35;
+  background: rgba(30, 107, 53, 0.28);
+  color: #ffffff;
+}
+
+.railItem:hover::before,
+.railItemActive::before {
+  opacity: 1;
+}
+
+.railItemActive {
+  background: rgba(30, 107, 53, 0.22);
+  color: #86efac;
+}
+
+.railItemWhatsapp {
+  background: #1e6b35;
+  color: #ffffff;
+}
+
+.railItemWhatsapp::before {
+  display: none;
+}
+
+.railItemWhatsapp:hover {
+  background: #16a34a;
+  color: #ffffff;
 }
 
 .iconBox {

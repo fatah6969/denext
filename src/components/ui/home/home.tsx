@@ -30,7 +30,7 @@ const PLACEHOLDERS = [
 const BANNER_SLIDES = [
   {
     tag: 'IT Support & Service Komputer',
-    title: 'Service Komputer & IT Support Jabodetabek',
+    title: 'Solusi IT Terpadu untuk Kantor & UMKM',
     subtitle: 'Solusi cepat remote & on-site untuk UMKM hingga perusahaan di Jakarta, Bogor, Depok, Tangerang, dan Bekasi.',
     href: '/service-komputer-jakarta',
     cta: 'Selengkapnya',
@@ -287,7 +287,11 @@ export function Home() {
         </div>
 
         {/* Scroll cue on desktop */}
-        <a href="#our-service" className={classes.scrollCue}>
+        <a
+          href="#our-service"
+          aria-label="Scroll ke bagian layanan"
+          className={classes.scrollCue}
+        >
           <IconChevronDown size={16} />
           <span>Scroll untuk melihat lebih</span>
         </a>

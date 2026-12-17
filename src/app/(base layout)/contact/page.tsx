@@ -21,6 +21,13 @@ export const metadata: Metadata = {
     url: 'https://www.denext.biz.id/contact',
     images: ['/og-banner.png'],
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Kontak DENEXT - Konsultasi IT Gratis',
+    description:
+      'Hubungi tim DENEXT via WhatsApp, email, atau form untuk konsultasi kebutuhan IT bisnis Anda.',
+    images: ['/og-banner.png'],
+  },
 }
 
 const channels = [
@@ -33,8 +40,8 @@ const channels = [
   {
     icon: IconMail,
     title: 'Email',
-    value: 'info.denext@gmail.com',
-    href: 'mailto:info.denext@gmail.com',
+    value: 'info@denext.biz.id',
+    href: 'mailto:info@denext.biz.id',
   },
   {
     icon: IconMapPin,
@@ -148,7 +155,7 @@ export default function ContactPage() {
             </Button>
             <Button
               component="a"
-              href="mailto:info.denext@gmail.com"
+              href="mailto:info@denext.biz.id"
               size="lg"
               radius="xl"
               variant="outline"

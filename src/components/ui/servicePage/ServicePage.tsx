@@ -10,6 +10,7 @@ type ServicePageProps = {
   title: string
   description: string
   intro: string
+  slug?: string
   services: { title: string; description: string }[]
   whyUs: string[]
   areas: string[]
@@ -20,6 +21,7 @@ export function ServicePage({
   title,
   description,
   intro,
+  slug,
   services,
   whyUs,
   areas,
@@ -38,12 +40,45 @@ export function ServicePage({
     })),
   }
 
+  const breadcrumbSchema = slug
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Beranda',
+            item: 'https://www.denext.biz.id/',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Layanan',
+            item: 'https://www.denext.biz.id/services',
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: title,
+            item: `https://www.denext.biz.id${slug}`,
+          },
+        ],
+      }
+    : null
+
   return (
     <Box maw={1040} mx="auto" py={{ base: 8, sm: 20 }} pb={{ base: 48, sm: 72 }}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
+      {breadcrumbSchema ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        />
+      ) : null}
 
       <Stack gap={40}>
         {/* Hero Header */}

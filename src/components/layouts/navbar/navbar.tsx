@@ -7,7 +7,6 @@ import { IconMapPin, IconSearch } from '@tabler/icons-react'
 import Image from 'next/image'
 import { useEffect, useMemo, useState } from 'react'
 
-import iconLogo from '../../../../public/favicon.png'
 import classes from './navbar.module.css'
 import { MobileMenu, NavItem } from './sidebar'
 
@@ -29,7 +28,10 @@ export function Navbar() {
   )
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36)
+    const onScroll = () => {
+      const y = window.scrollY || document.documentElement.scrollTop || 0
+      setScrolled(y > 24)
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -78,7 +80,7 @@ export function Navbar() {
           <Link href="/" aria-label="DENEXT beranda" className={classes.logoContainer}>
             <Flex align="center" gap={10}>
               <div className={classes.logoIconWrap}>
-                <Image src={iconLogo} alt="Logo DENEXT" height={34} width={34} priority />
+                <Image src="/favicon.png" alt="Logo DENEXT" height={34} width={34} priority />
               </div>
               <Flex direction="column">
                 <Text fw={800} size="1.35rem" className={classes.logoText}>

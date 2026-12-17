@@ -70,7 +70,7 @@ export const metadata: Metadata = {
     description:
       "Service komputer, Linux server, Mikrotik, maintenance kantor, CCTV, jaringan, dan solusi IT profesional untuk perusahaan.",
 
-    url: "https://www.denext.biz.id",
+    url: "https://www.denext.biz.id/",
 
     siteName: "DENEXT",
 
@@ -123,7 +123,15 @@ const structuredData = {
         "url": "https://www.denext.biz.id/favicon.png"
       },
       "email": "info@denext.biz.id",
-      "telephone": "+6285117477481"
+      "telephone": "+6285117477481",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+6285117477481",
+        "email": "info@denext.biz.id",
+        "contactType": "customer service",
+        "areaServed": "ID",
+        "availableLanguage": ["id", "en"]
+      }
     },
     {
       "@type": "LocalBusiness",

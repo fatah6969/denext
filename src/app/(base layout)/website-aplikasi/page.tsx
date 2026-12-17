@@ -21,11 +21,19 @@ export const metadata: Metadata = {
     url: 'https://www.denext.biz.id/website-aplikasi',
     images: ['/og-banner.png'],
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Website & Aplikasi Web - DENEXT',
+    description:
+      'Jasa pembuatan website dan aplikasi web: desain, pengembangan, domain/SSL, maintenance, dan optimasi SEO.',
+    images: ['/og-banner.png'],
+  },
 }
 
 export default function WebsiteAplikasiPage() {
   return (
     <ServicePage
+      slug="/website-aplikasi"
       title="Website & Aplikasi"
       description="Kami membuat website dan aplikasi web yang cepat, responsif, dan mudah digunakan untuk tumbuh."
       intro="Kami merancang dan membangun website serta aplikasi web sesuai kebutuhan bisnis — mulai dari landing page, company profile, hingga aplikasi internal dengan integrasi data dan alur kerja."

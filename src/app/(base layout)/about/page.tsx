@@ -22,6 +22,13 @@ export const metadata: Metadata = {
     url: 'https://www.denext.biz.id/about',
     images: ['/og-banner.png'],
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Tentang DENEXT - Partner IT UMKM & Perusahaan',
+    description:
+      'DENEXT menghadirkan solusi teknologi handal, fleksibel, terjangkau untuk UMKM, startup, dan perusahaan.',
+    images: ['/og-banner.png'],
+  },
 }
 
 const services = [

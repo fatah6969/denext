@@ -118,6 +118,7 @@ export function OurService() {
   return (
     <section id="our-service" className={styles.section}>
       <div className="bcaContainer">
+        <h2 className={styles.sectionEyebrow}>Layanan IT &amp; Solusi Bisnis</h2>
         {/* BCA-Style Header with Short Active Underline Bar */}
         <div className={styles.headerRow}>
           <div className={styles.tabs} role="tablist" aria-label="Kategori layanan DENEXT">

@@ -1,5 +1,3 @@
-'use client'
-
 import { Footer } from '@/components/layouts/footer/footer'
 import { Navbar } from '@/components/layouts/navbar/navbar'
 import { RightActionRail } from '@/components/layouts/rightRail/RightActionRail'

@@ -21,11 +21,19 @@ export const metadata: Metadata = {
     url: 'https://www.denext.biz.id/backup-disaster-recovery',
     images: ['/og-banner.png'],
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Backup & Disaster Recovery | DENEXT',
+    description:
+      'Jasa backup dan disaster recovery: backup lokal/offsite/cloud, replikasi, uji restore, dan perencanaan DRP.',
+    images: ['/og-banner.png'],
+  },
 }
 
 export default function BackupDisasterRecoveryPage() {
   return (
     <ServicePage
+      slug="/backup-disaster-recovery"
       title="Backup & Disaster Recovery"
       description="Proteksi data dan rencana pemulihan saat terjadi kesalahan, kerusakan, atau bencana."
       intro="Backup yang berhasil diuji dan rencana recovery yang jelas membuat bisnis lebih siap menghadapi gangguan. DENEXT membantu merancang strategi backup, menyimpan data secara aman, dan memastikan proses restore dapat dijalankan."

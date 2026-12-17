@@ -163,6 +163,17 @@
   object-fit: contain;
 }
 
+.splitIconBadge {
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+  background: #e8f5ec;
+  color: #1e6b35;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .splitBody {
   flex: 1;
   min-width: 0;

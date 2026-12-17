@@ -1,22 +1,20 @@
-'use client'
-
 import Link from 'next/link'
 import Image, { StaticImageData } from 'next/image'
-import { IconChevronRight } from '@tabler/icons-react'
+import { IconBulb, IconChevronRight } from '@tabler/icons-react'
 import aboutus from '../../../assets/aboutus.png'
 import cross from '../../../assets/Cross_Platform.png'
 import expert from '../../../assets/Expert_Team.png'
 import fast from '../../../assets/Fast,_Efficient.png'
 import flexible from '../../../assets/Flexible_Support.png'
 import transparent from '../../../assets/Transparent_Flexible.png'
-import heroVisual from '../../../assets/hero_background.png'
 import styles from './aboutUs.module.css'
 
 type EditorialItem = {
   meta: string
   title: string
   desc: string
-  img: StaticImageData
+  img?: StaticImageData
+  icon?: React.ElementType
 }
 
 const HIGHLIGHTS: EditorialItem[] = [
@@ -54,7 +52,7 @@ const HIGHLIGHTS: EditorialItem[] = [
     meta: 'Misi Kami · DENEXT',
     title: 'Inovatif, Terpercaya & Berkelanjutan',
     desc: 'Teknologi sebagai strategi meningkatkan efisiensi dan mempersiapkan masa depan bisnis.',
-    img: heroVisual,
+    icon: IconBulb,
   },
 ]
 
@@ -102,24 +100,33 @@ export function AboutUs() {
 
           {/* Right 2x3 Compact Horizontal Split Cards */}
           <div className={styles.rightGrid}>
-            {HIGHLIGHTS.map((item) => (
-              <article key={item.title} className={styles.splitCard}>
-                <div className={styles.splitThumb}>
-                  <Image
-                    src={item.img}
-                    alt={item.title}
-                    width={92}
-                    height={92}
-                    className={styles.splitImg}
-                  />
-                </div>
-                <div className={styles.splitBody}>
-                  <span className={styles.meta}>{item.meta}</span>
-                  <h3 className={styles.splitTitle}>{item.title}</h3>
-                  <p className={styles.splitDesc}>{item.desc}</p>
-                </div>
-              </article>
-            ))}
+            {HIGHLIGHTS.map((item) => {
+              const Icon = item.icon
+              return (
+                <article key={item.title} className={styles.splitCard}>
+                  <div className={styles.splitThumb}>
+                    {item.img ? (
+                      <Image
+                        src={item.img}
+                        alt={item.title}
+                        width={92}
+                        height={92}
+                        className={styles.splitImg}
+                      />
+                    ) : Icon ? (
+                      <div className={styles.splitIconBadge} aria-hidden="true">
+                        <Icon size={40} stroke={1.6} />
+                      </div>
+                    ) : null}
+                  </div>
+                  <div className={styles.splitBody}>
+                    <span className={styles.meta}>{item.meta}</span>
+                    <h3 className={styles.splitTitle}>{item.title}</h3>
+                    <p className={styles.splitDesc}>{item.desc}</p>
+                  </div>
+                </article>
+              )
+            })}
           </div>
         </div>
       </div>

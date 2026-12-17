@@ -21,11 +21,19 @@ export const metadata: Metadata = {
     url: 'https://www.denext.biz.id/virtualisasi-server',
     images: ['/og-banner.png'],
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Virtualisasi Server - Proxmox, VMware & Hyper-V | DENEXT',
+    description:
+      'Jasa virtualisasi server untuk kantor dan UMKM: Proxmox, VMware, Hyper-V, HA, dan backup.',
+    images: ['/og-banner.png'],
+  },
 }
 
 export default function VirtualisasiServerPage() {
   return (
     <ServicePage
+      slug="/virtualisasi-server"
       title="Virtualisasi Server"
       description="Virtualisasi server untuk kantor dan UMKM, dikelola DENEXT dengan fokus pada stabilitas, efisiensi, dan backup."
       intro="Virtualisasi memungkinkan satu server fisik menjalankan banyak mesin virtual (VM) dengan isolasi dan alokasi sumber daya yang lebih efisien. DENEXT membantu Anda merancang lingkungan virtual yang stabil untuk aplikasi kantor, server file, email, dan sistem lain."

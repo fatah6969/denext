@@ -43,6 +43,13 @@ export const metadata: Metadata = {
     url: 'https://www.denext.biz.id/services',
     images: ['/og-banner.png'],
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Layanan IT DENEXT - Support, Server, Jaringan & CCTV',
+    description:
+      'Solusi IT lengkap untuk bisnis: support, jaringan, server, website, cloud, CCTV, backup.',
+    images: ['/og-banner.png'],
+  },
 }
 
 const services = [
@@ -78,7 +85,7 @@ const services = [
     icon: IconCloudComputing,
     title: 'Cloud & Email Hosting',
     description:
-      'Migresi dan pengelolaan Google Workspace, Microsoft 365, Zoho Mail, serta konfigurasi keamanan email SPF/DKIM/DMARC.',
+      'Migrasi dan pengelolaan Google Workspace, Microsoft 365, Zoho Mail, serta konfigurasi keamanan email SPF/DKIM/DMARC.',
     href: '/cloud-email-hosting',
   },
   {
